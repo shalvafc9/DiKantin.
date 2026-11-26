@@ -297,7 +297,7 @@ function pageHome() {
       <div class="brand"><span class="brand-mark brand-logo" role="img" aria-label="Logo DiKantin"></span><span class="brand-name">Di<span>Kantin</span></span></div>
       <button class="icon-button small home-notifications" type="button" data-action="notifications" aria-label="Notifikasi">${icon("bell")}</button>
     </header>
-    <div class="greeting"><div><p>Halo, Budi Santos 👋</p><h1>Mau makan di mana<br />hari ini?</h1></div><span class="avatar">BS</span></div>
+    <div class="greeting"><div><p>Halo, ${escapeHtml(state.registerName || "Budi Santos")} 👋</p><h1>Mau makan di mana<br />hari ini?</h1></div><span class="avatar">BS</span></div>
     <section class="promo-card"><div class="promo-content"><span class="promo-badge">PROMO SPESIAL KAMPUS</span><h2>Paket kenyang<br />hemat ujian!</h2><p>Makan siang hemat di kantin fakultas pilihanmu.</p><span class="promo-code">DISKON S/D 40% · KAMPUSHEMAT</span></div></section>
     <section class="section"><div class="section-head"><h2>Pilih cara menikmati</h2><span class="tiny-text muted">2 layanan</span></div>
       <div class="service-grid">
