@@ -690,3 +690,21 @@ p { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Form login tambahan */
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 38px 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+.google-button { color: var(--ink-soft) !important; background: #fff !important; }
+.google-mark { display: inline-grid; width: 21px; height: 21px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #4285f4; background: #fff; font-family: Arial, sans-serif; font-size: 17px; font-weight: 800; }
+.guest-link { display: block; margin: 12px auto 0; padding: 5px 8px; }
+.form-demo-note { display: block; margin: 12px 0 0; line-height: 1.5; }
