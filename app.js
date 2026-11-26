@@ -2,6 +2,7 @@ const root = document.querySelector("#app");
 
 const state = {
   screen: "login",
+  registerName: "",
   history: [],
   mode: "dinein",
   canteen: "Kantin Fakultas Teknik (FT)",
@@ -242,27 +243,51 @@ function navBar(active) {
 function pageLogin() {
   return `<main class="page login-page">
     <div class="brand login-brand"><span class="brand-mark brand-logo" role="img" aria-label="Logo DiKantin"></span><span class="brand-name">Di<span>Kantin</span></span></div>
-    <div class="login-hero">
-      <div class="intro"><div class="eyebrow">Pesan makan di kantin, tanpa ribet</div><h1>Selamat datang<br />di kantin!</h1><p>Masuk dengan akun mahasiswa untuk pesan makanan dan bebas antre.</p></div>
-    </div>
+    <div class="login-hero"><div class="intro"><div class="eyebrow">Pesan makan di kantin, tanpa ribet</div><h1>Selamat datang<br />di kantin!</h1><p>Masuk dengan akun mahasiswa untuk pesan makanan dan bebas antre.</p></div></div>
     <form class="card login-card" data-form="login">
       <div class="field"><label for="nim">Nomor Induk Mahasiswa (NIM)</label><div class="input-wrap">${icon("user")}<input id="nim" name="nim" inputmode="numeric" placeholder="Contoh: 2110512001" autocomplete="username" /></div><span class="field-hint">Gunakan NIM yang terdaftar di portal akademik.</span></div>
       <div class="field"><label for="password">Kata sandi akun</label><div class="input-wrap">${icon("lock")}<input id="password" name="password" type="password" placeholder="Masukkan kata sandi portal" autocomplete="current-password" /></div></div>
       <div class="checkbox-row"><label><input type="checkbox" checked /> Ingat NIM di perangkat ini</label><button class="text-link" type="button" data-action="forgot">Lupa kata sandi?</button></div>
       <button class="button" type="submit">Masuk dengan NIM &amp; Password ${icon("arrow")}</button>
       <div class="or-divider">OPSI MASUK LAINNYA</div>
-      <button class="button outline-button" type="button" data-action="login-phone">${icon("phone")} Masuk dengan nomor HP / WhatsApp</button>
-      <button class="button soft-button" type="button" data-action="login-guest">Lanjut jelajah sebagai tamu</button>
+      <button class="button outline-button google-button" type="button" data-action="google-login"><span class="google-mark" aria-hidden="true">G</span> Lanjutkan dengan akun Google</button>
+      <button class="button soft-button" type="button" data-action="create-account">Buat akun baru</button>
+      <button class="text-link guest-link" type="button" data-action="login-guest">Jelajah sebagai tamu</button>
     </form>
-    <section class="role-entry card">
-      <div class="role-entry-title"><strong>Portal mitra</strong><span class="role-entry-demo">Demo</span></div>
-      <div class="button-row role-entry-actions">
-        <button class="button outline-button" type="button" data-action="open-tenant-dashboard">Pemilik tenant</button>
-        <button class="button green-button" type="button" data-action="open-manager-dashboard">Pengelola</button>
-      </div>
-    </section>
+    <section class="role-entry card"><div class="role-entry-title"><strong>Portal mitra</strong><span class="role-entry-demo">Demo</span></div><div class="button-row role-entry-actions">
+      <button class="button outline-button" type="button" data-action="open-tenant-login">Pemilik tenant</button>
+      <button class="button green-button" type="button" data-action="open-manager-dashboard">Pengelola</button>
+    </div></section>
     <div class="feature-note">${icon("bell")}<div><strong>Fitur siap diambil</strong><span>Dapat notifikasi saat makanan selesai dimasak.</span></div></div>
     <p class="login-footnote">Dengan masuk, kamu menyetujui <strong>Ketentuan Layanan</strong> &amp; <strong>Kebijakan Privasi</strong> DiKantin.<br />Dibuat untuk ekosistem kantin kampus yang hemat waktu.</p>
+  </main>`;
+}
+
+function pageCreateAccount() {
+  return `<main class="page login-page">${header("Buat akun", true)}
+    <div class="intro"><div class="eyebrow">Akun mahasiswa</div><h1>Daftar DiKantin</h1><p>Buat akun demo untuk mulai menjelajahi kantin kampus.</p></div>
+    <form class="card login-card" data-form="register">
+      <div class="field"><label for="register-name">Nama lengkap</label><div class="input-wrap">${icon("user")}<input id="register-name" name="name" autocomplete="name" placeholder="Masukkan nama lengkap" required /></div></div>
+      <div class="field"><label for="register-email">Email</label><div class="input-wrap"><input id="register-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required /></div></div>
+      <div class="field"><label for="register-password">Kata sandi</label><div class="input-wrap">${icon("lock")}<input id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Buat kata sandi (min. 6 karakter)" required /></div></div>
+      <div class="field"><label for="register-confirm">Ulangi kata sandi</label><div class="input-wrap">${icon("lock")}<input id="register-confirm" name="confirm" type="password" autocomplete="new-password" minlength="6" placeholder="Ulangi kata sandi" required /></div></div>
+      <button class="button" type="submit">Buat akun ${icon("arrow")}</button>
+      <button class="text-link guest-link" type="button" data-action="back-to-login">Sudah punya akun? Masuk</button>
+      <p class="field-hint form-demo-note">Formulir ini hanya tampilan demo; akun belum disimpan ke server.</p>
+    </form>
+  </main>`;
+}
+
+function pageTenantLogin() {
+  const options = tenants.map((tenant, index) => `<option value="${index}" ${index === state.providerTenantIndex ? "selected" : ""}>${escapeHtml(tenant.name)}</option>`).join("");
+  return `<main class="page login-page">${header("Login pemilik tenant", true)}
+    <div class="intro"><div class="eyebrow">Portal mitra kantin</div><h1>Masuk ke akun tenant</h1><p>Pilih nama tenant dan masukkan kata sandi untuk membuka dashboard.</p></div>
+    <form class="card login-card" data-form="tenant-login">
+      <div class="field"><label for="tenant-account">Nama tenant</label><div class="input-wrap"><select id="tenant-account" name="tenant" required>${options}</select></div></div>
+      <div class="field"><label for="tenant-password">Kata sandi</label><div class="input-wrap">${icon("lock")}<input id="tenant-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi tenant" required /></div></div>
+      <button class="button green-button" type="submit">Masuk ke dashboard ${icon("arrow")}</button>
+      <p class="field-hint form-demo-note">Mode demo: isi kata sandi apa saja untuk melihat dashboard contoh. Login ini belum terhubung ke akun sungguhan.</p>
+    </form>
   </main>`;
 }
 
@@ -573,12 +598,10 @@ function pageTenantDashboard() {
   const orders = tenantOrdersFor(tenantIndex);
   const openOrders = activeOrders(orders);
   const report = monthlyDemoReports[tenantIndex];
-  const tenantOptions = tenants.map((item, index) => `<option value="${index}" ${index === tenantIndex ? "selected" : ""}>${escapeHtml(item.name)}</option>`).join("");
   const chart = [42, 58, 51, 72, 64, 83, 100].map((height, index) => `<div class="report-bar-column"><div class="report-bar" style="height:${height}%"></div><span>${["M1", "M2", "M3", "M4", "M5", "M6", "M7"][index]}</span></div>`).join("");
   return `<main class="page dashboard-page">
     ${header("Dashboard tenant", false, dashboardLogoutButton())}
     <section class="dashboard-hero"><span class="eyebrow">Portal pemilik tenant</span><h1>Kelola pesanan tokomu</h1><p>Terima pesanan, perbarui status, dan pantau aktivitas jual beli harian.</p></section>
-    <label class="dashboard-select-label">Akun tenant demo<select class="dashboard-select" data-select="provider-tenant">${tenantOptions}</select></label>
     <div class="dashboard-context">${icon("shop", "green")}<span><strong>${escapeHtml(tenant.name)}</strong><small>${escapeHtml(canteen.name)}</small></span></div>
     <div class="demo-notice">${icon("shield", "green")}Data di halaman ini adalah simulasi untuk demo; perubahan status tidak mengirim pesanan ke sistem nyata.</div>
     <section class="dashboard-metrics">
@@ -661,6 +684,8 @@ function render() {
   let hasNav = true;
   switch (state.screen) {
     case "login": page = pageLogin(); hasNav = false; break;
+    case "register": page = pageCreateAccount(); hasNav = false; break;
+    case "tenant-login": page = pageTenantLogin(); hasNav = false; break;
     case "home": page = pageHome(); activeNav = "home"; break;
     case "canteens": page = pageCanteens(); activeNav = "canteens"; break;
     case "scan": page = pageScan(); activeNav = "scan"; break;
@@ -711,6 +736,24 @@ root.addEventListener("submit", (event) => {
     event.preventDefault();
     go("home");
   }
+  if (event.target.matches('[data-form="register"]')) {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    if (form.get("password") !== form.get("confirm")) {
+      showToast("Kata sandi dan ulangannya belum sama.");
+      return;
+    }
+    state.registerName = String(form.get("name") || "").trim();
+    showToast("Akun demo dibuat. Selamat datang!");
+    go("home");
+  }
+  if (event.target.matches('[data-form="tenant-login"]')) {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    state.providerTenantIndex = Number(form.get("tenant")) || 0;
+    state.history = [];
+    go("tenant-dashboard");
+  }
 });
 
 root.addEventListener("change", (event) => {
@@ -728,10 +771,12 @@ root.addEventListener("click", (event) => {
   switch (action) {
     case "back": goBack(); break;
     case "login-guest": go("home"); break;
-    case "open-tenant-dashboard": state.history = []; go("tenant-dashboard"); break;
+    case "create-account": go("register"); break;
+    case "back-to-login": state.history = []; go("login"); break;
+    case "google-login": showToast("Demo: masuk Google belum terhubung ke layanan autentikasi."); break;
+    case "open-tenant-login": state.history = []; go("tenant-login"); break;
     case "open-manager-dashboard": state.history = []; go("manager-dashboard"); break;
     case "role-logout": state.history = []; state.screen = "login"; render(); window.scrollTo(0, 0); break;
-    case "login-phone": showToast("Demo: masuk dengan nomor HP akan tersedia di aplikasi penuh."); break;
     case "forgot": showToast("Demo: hubungi pengelola kampus untuk mengatur ulang kata sandi."); break;
     case "choose-mode": state.mode = button.dataset.mode; resetTenantPicker(); go("canteens"); break;
     case "nav-home": go("home"); break;
